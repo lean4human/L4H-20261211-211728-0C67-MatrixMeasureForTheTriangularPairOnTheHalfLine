@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\nL=\\frac1{\\sqrt3}\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad\nR=\\frac1{\\sqrt3}\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}.\n$$",
+      "id": "fixed-transition-matrices",
+      "lean_fragment": "  let left : Matrix (Fin 4) (Fin 4) ℝ :=\n    (1 / 3 : ℝ) • !![1, 1, 1, 1;\n                      0, 1, 0, 1;\n                      0, 0, 1, 1;\n                      0, 0, 0, 1]\n  let right : Matrix (Fin 4) (Fin 4) ℝ :=\n    (1 / 3 : ℝ) • !![1, 0, 0, 0;\n                      -1, 1, 0, 0;\n                      -1, 0, 1, 0;\n                      1, -1, -1, 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the nonnegative integers, use the absorbing-boundary block matrix of Equation Three dot One. Its diagonal blocks are zero, its upper blocks are $[R]$, and its lower blocks are $[L]$. The two transition matrices in Equation Five dot Thirty-One are\n$$\nL=\\frac1{\\sqrt3}\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad\nR=\\frac1{\\sqrt3}\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}.\n$$\nFor either real matrix $B=L,R$, the block $[B]=B\\otimes B$ represents $X\\mapsto BXB^*$ in the paper’s vectorization. Put $A=[R]$ and $C=[L]^{\\mathsf T}$ so that the lower block in Theorem One dot One is $C^{\\mathsf T}$.",
+      "id": "half-line-blocks-and-transpose",
+      "lean_fragment": "  let left : Matrix (Fin 4) (Fin 4) ℝ :=\n    (1 / 3 : ℝ) • !![1, 1, 1, 1;\n                      0, 1, 0, 1;\n                      0, 0, 1, 1;\n                      0, 0, 0, 1]\n  let right : Matrix (Fin 4) (Fin 4) ℝ :=\n    (1 / 3 : ℝ) • !![1, 0, 0, 0;\n                      -1, 1, 0, 0;\n                      -1, 0, 1, 0;\n                      1, -1, -1, 1]\n  let lowerTranspose := left.transpose",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Precisely, are $A$ and $C$ nonsingular",
+      "id": "off-diagonal-invertibility",
+      "lean_fragment": "right.det ≠ 0 ∧ lowerTranspose.det ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a sequence $(S_n)_{n\\ge0}$ of real $4\\times4$ matrices, with $S_n$ nonsingular for every $n\\ge0$",
+      "id": "one-nonsingular-matrix-sequence",
+      "lean_fragment": "    ∃ S : ℕ → Matrix (Fin 4) (Fin 4) ℝ,\n      (∀ n : ℕ, (S n).det ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_n^{\\mathsf T}S_n = C^{-n}(S_0^{\\mathsf T}S_0)A^n\n\\qquad\\text{for every integer }n\\ge1?\n$$\nThe symmetry condition of the theorem is automatic because every diagonal block is zero. If the criterion is met, the authors also ask for an explicit expression for the matrix measure.",
+      "id": "gram-recurrence-at-positive-indices",
+      "lean_fragment": "      ∀ n : ℕ,\n        lowerTranspose ^ (n + 1) * ((S (n + 1)).transpose * S (n + 1)) =\n          ((S 0).transpose * S 0) * right ^ (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c8cded8c739f90ab0993f50a8b6c2372beed58bb",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the two real conjugation blocks and asks for one sequence of nonsingular real matrices whose Gram matrices obey the criterion at every positive index. The zero diagonal makes the diagonal symmetry condition automatic.",
+      "credit": "Thomas S. Jacq and Carlos F. Lardizabal posed the half-line question. They credit Dette, Reuther, Studden and Zygmunt for the general matrix measure criterion and cite Konno and Yoo for probability computations on the integer line.",
+      "motivation": "Jacq and Lardizabal ask whether the matrix Karlin–McGregor method applies to the absorbing half-line walk driven by this pair of triangular transition matrices. The existence criterion tests whether the recurrence polynomials admit an orthogonalizing measure with positive definite Hankel matrices.",
+      "statement": "Do the blocks of this half-line walk meet the existence criterion in Theorem One dot One for a matrix measure on the real line with positive definite Hankel matrices of every order, for which the polynomials of the block three-term recurrence are orthogonal?\n\nPrecisely, are $A$ and $C$ nonsingular, and is there a sequence $(S_n)_{n\\ge0}$ of real $4\\times4$ matrices, with $S_n$ nonsingular for every $n\\ge0$, such that\n$$\nS_n^{\\mathsf T}S_n = C^{-n}(S_0^{\\mathsf T}S_0)A^n\n\\qquad\\text{for every integer }n\\ge1?\n$$\nThe symmetry condition of the theorem is automatic because every diagonal block is zero. If the criterion is met, the authors also ask for an explicit expression for the matrix measure.",
+      "title": "Matrix measure for the Jacq–Lardizabal triangular pair on the half-line"
+    },
+    "zh": {
+      "contribution": "形式化固定两个实共轭算子的矩阵块，询问是否存在同一列处处可逆的实矩阵，使其 Gram 矩阵在每个正整数指标满足递推。全零的对角块使对角对称条件自动成立。",
+      "credit": "Thomas S. Jacq 和 Carlos F. Lardizabal 提出半直线问题。他们将一般矩阵测度判据归功于 Dette、Reuther、Studden 和 Zygmunt，并引用 Konno 和 Yoo 关于整数线上概率计算的工作。",
+      "motivation": "Jacq 和 Lardizabal 询问这组上、下三角转移矩阵产生的吸收半直线游走能否应用矩阵 Karlin–McGregor 方法。存在判据要求相应递推多项式在实线上的矩阵测度下正交，且各阶 Hankel 矩阵正定。",
+      "statement": "这个半直线游走的矩阵块是否满足定理一点一的矩阵测度存在判据？该判据要求实线上的矩阵测度具有各阶正定 Hankel 矩阵，并使分块三项递推定义的多项式正交。\n\n具体而言，$A$ 与 $C$ 是否均可逆，并且是否存在一列实 $4\\times4$ 矩阵 $(S_n)_{n\\ge0}$，使得每个 $S_n$ 都可逆，且\n$$\nS_n^{\\mathsf T}S_n = C^{-n}(S_0^{\\mathsf T}S_0)A^n\n\\qquad\\text{对每个整数 }n\\ge1\\text{ 均成立}\n$$\n由于所有对角块均为零，定理中的对称条件自动成立。若存在判据成立，原作者还问能否给出该矩阵测度的显式表达式。",
+      "title": "Jacq–Lardizabal 三角矩阵对在半直线上的矩阵测度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211728-0C67-MatrixMeasureForTheTriangularPairOnTheHalfLine",
+  "review_scope": {
+    "boundary_cases": "The boundary row has zero diagonal and the right transition only. Zero supplies the invertible initial witness, with the first recurrence equation at index one.",
+    "correspondence": {
+      "conclusion": "The target asks for the criterion to hold at every positive index for one sequence, which decides the existence of the orthogonalizing real-line matrix measure with positive definite Hankel matrices at every order.",
+      "correspondence": "In the constant-block case the ordered coefficient products become powers. Invertibility of the lower coefficient makes clearing the left inverse power reversible. Lean indexes each positive integer by a natural number successor.",
+      "definitions": "The row-vectorized real conjugation blocks are Kronecker squares. The upper coefficient is the right block and the lower recurrence coefficient is the transpose of the left block.",
+      "hypotheses": "The walk uses the absorbing boundary of equation three point one. The two fixed off-diagonal coefficients must be invertible, the diagonal is zero, and each matrix of the candidate sequence must be invertible.",
+      "reviewer": "site-review-96cKeVocAyqsjJow5mhIJub46Ll28fPzDcnGXvXBZlY",
+      "scope": "The registered proposition is the independently posed existence question for the fixed triangular pair. The source also asks for a formula conditional on existence. The neighboring Hadamard-split question concerns a distinct pair with singular blocks.",
+      "source_statement": "The final part of item three of section seven on page twenty-three asks whether the representations of the fixed pair from equation five point thirty-one satisfy theorem one point one and conditionally requests an explicit matrix measure."
+    },
+    "dependencies": "The source specialization uses equations one point eight, one point nine, three point one and five point thirty-one, the representation in subsection two point one, and theorem one point one. The Lean target uses Mathlib matrix operations.",
+    "domains": "Sites and witness indices are nonnegative integers. The two real coins have size two and their conjugation blocks and the witness matrices have size four. The measure in the criterion has the real line as its domain.",
+    "nonvacuity": "Both constant blocks have nonzero determinants. The required nonsingularity of every witness matrix and the shared initial Gram factor give a genuine compatibility question on the fixed pair.",
+    "preparer": "site-publication-c8cded8c739f90ab0993f50a8b6c2372beed58bb",
+    "reviewer": "site-review-96cKeVocAyqsjJow5mhIJub46Ll28fPzDcnGXvXBZlY",
+    "source_sha256": "13d3a962645108327f942fbe817f030a55aaff1553ea772e1be2018301baa222",
+    "target_digest": "9d03e9c373d7530c13edb6aa0735c91412e41a9ecfa7cd5be81a60599367548a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas S. Jacq",
+      "Carlos F. Lardizabal"
+    ],
+    "locator": "Section Seven, item three, final three sentences, on page twenty-three of the third arXiv version. The matrices are in Equation Five dot Thirty-One on page nineteen. The transition blocks are in Equation Three dot One on page nine, and the criterion is Theorem One dot One on page three.",
+    "path": "README.md",
+    "prior_credit": "Jacq and Lardizabal posed the half-line question. They credit Dette, Reuther, Studden and Zygmunt for the matrix measure criterion, and cite Konno and Yoo for path counting on the integer line.",
+    "revision": "c8cded8c739f90ab0993f50a8b6c2372beed58bb",
+    "sha256": "13d3a962645108327f942fbe817f030a55aaff1553ea772e1be2018301baa222"
+  },
+  "source_digest": "13d3a962645108327f942fbe817f030a55aaff1553ea772e1be2018301baa222",
+  "sources": {
+    "README.md": {
+      "sha256": "13d3a962645108327f942fbe817f030a55aaff1553ea772e1be2018301baa222"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let left : Matrix (Fin 4) (Fin 4) ℝ :=\n    (1 / 3 : ℝ) • !![1, 1, 1, 1;\n                      0, 1, 0, 1;\n                      0, 0, 1, 1;\n                      0, 0, 0, 1]\n  let right : Matrix (Fin 4) (Fin 4) ℝ :=\n    (1 / 3 : ℝ) • !![1, 0, 0, 0;\n                      -1, 1, 0, 0;\n                      -1, 0, 1, 0;\n                      1, -1, -1, 1]\n  let lowerTranspose := left.transpose\n  right.det ≠ 0 ∧ lowerTranspose.det ≠ 0 ∧\n    ∃ S : ℕ → Matrix (Fin 4) (Fin 4) ℝ,\n      (∀ n : ℕ, (S n).det ≠ 0) ∧\n      ∀ n : ℕ,\n        lowerTranspose ^ (n + 1) * ((S (n + 1)).transpose * S (n + 1)) =\n          ((S 0).transpose * S 0) * right ^ (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "9d03e9c373d7530c13edb6aa0735c91412e41a9ecfa7cd5be81a60599367548a"
+  },
+  "target_id": "proposition"
+}
