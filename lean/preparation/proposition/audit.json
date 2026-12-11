@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the boundary the same right transition still occurs, and the omitted off-line step contributes no extra block.",
+      "clause": "fixed-transition-matrices",
+      "conclusion": "The Lean arrays agree entry for entry with the two conjugation blocks obtained from those real transition matrices.",
+      "definitions": "The two real transition matrices are the displayed triangular arrays scaled by the reciprocal square root of three. Their real Kronecker squares are the arrays scaled by one third in Lean.",
+      "dependencies": "The construction uses the real pair in equation five point thirty-one and the row-vectorization convention in subsection two point one.",
+      "hypotheses": "The example fixes the sign of the lower-left entry of the right transition matrix and the positive upper-right entry of the left transition matrix.",
+      "nonvacuity": "Both explicit arrays are triangular with a diagonal entry of one third at each of the four positions.",
+      "quantifiers": "The two matrices are fixed by the cited example and are held constant across the half-line.",
+      "scope_and_credit": "Jacq and Lardizabal single out the equation five point thirty-one pair in the final part of item three of section seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At site zero there is an upper block and a zero diagonal. The recurrence uses zero for the polynomial at index minus one and the identity at index zero.",
+      "clause": "half-line-blocks-and-transpose",
+      "conclusion": "The block identification yields the two constant coefficients used in the Gram recurrence and makes diagonal symmetry automatic.",
+      "definitions": "The matrix called right in Lean is the upper block. The transpose of the matrix called left is the recurrence coefficient whose transpose occurs below the diagonal.",
+      "dependencies": "Equation three point one gives the block orientation, while equations one point eight and one point nine place the transpose on the lower coefficient.",
+      "hypotheses": "The absorbing array on nonnegative sites has a zero diagonal at every site and lacks the transition from site zero to a negative site.",
+      "nonvacuity": "Both adjacent transitions are present on every interior row. The zero diagonal only discharges the symmetry clause.",
+      "quantifiers": "For all nonnegative row indices the upper and diagonal blocks are constant. The lower block occurs only from row one onward.",
+      "scope_and_credit": "This is the absorbing walk specified by Jacq and Lardizabal. The criterion that uses this block convention is credited to Dette, Reuther, Studden and Zygmunt.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first upper coefficient is included and the absorbing boundary introduces no lower coefficient at index zero.",
+      "clause": "off-diagonal-invertibility",
+      "conclusion": "The target includes nonsingularity for each of the two fixed off-diagonal coefficients.",
+      "definitions": "In this real square-matrix setting the nonzero determinant test is exactly nonsingularity, also for the transpose of the lower block.",
+      "dependencies": "The nonsingularity range comes from theorem one point one, using the constant coefficients of equation three point one.",
+      "hypotheses": "The determinant conditions appear as conjuncts of the registered question and permit the equivalent inverse-power form in the manuscript.",
+      "nonvacuity": "Each determinant is the product of four diagonal entries equal to one third, so both conditions hold for the chosen pair.",
+      "quantifiers": "The theorem requires all upper coefficients from index zero and all lower coefficients from index one to be nonsingular. The two constant coefficients account for those families.",
+      "scope_and_credit": "The triangular example has nonsingular blocks. The same item of section seven treats the Hadamard split separately because both of its adjacent blocks are singular.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero entry is nonsingular and serves as the initial Gram factor. The recurrence starts at the first positive index.",
+      "clause": "one-nonsingular-matrix-sequence",
+      "conclusion": "The single existential witness supplies both the initial Gram factor and all the later factors appearing in the universal equality.",
+      "definitions": "A sequence entry is a real matrix with four rows and four columns, the dimension of the two-dimensional coin conjugation blocks.",
+      "dependencies": "The witness is the sequence in theorem one point one, renamed in the manuscript to keep it distinct from the right coin.",
+      "hypotheses": "Every entry must be invertible, so the associated transpose-times-matrix Gram factor is positive definite.",
+      "nonvacuity": "The nonsingularity condition excludes the identically zero sequence and the shared initial factor prevents independent choices of the initial factor at different indices.",
+      "quantifiers": "One sequence is chosen with domain all natural numbers, and its determinant is required to be nonzero at each index including zero.",
+      "scope_and_credit": "The original authors ask whether this entire criterion can be met for their fixed triangular pair. The general criterion itself is credited to Dette, Reuther, Studden and Zygmunt.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first equation is at positive index one. At index zero the analogous equality would be an identity, and the zero boundary is retained in the block convention.",
+      "clause": "gram-recurrence-at-positive-indices",
+      "conclusion": "Left multiplication by the corresponding positive power of the lower coefficient yields the equality in Lean and can be reversed. The initial Gram factor still precedes the upper-block power.",
+      "definitions": "The two transpose products are the Gram matrices at the later and initial indices. The constant coefficients are the right block and the transpose of the left block.",
+      "dependencies": "The second condition of theorem one point one uses ordered products of lower inverses and upper blocks. Constant coefficients reduce these products to the displayed powers.",
+      "hypotheses": "The nonzero determinant of the lower coefficient allows multiplication on the left by its inverse power. The diagonal symmetry of the original criterion holds because the diagonal is zero.",
+      "nonvacuity": "Every positive index imposes an equation on nonsingular Gram factors. A choice of the initial matrix alone cannot satisfy the existential condition without the remaining equations.",
+      "quantifiers": "As the Lean index ranges over the natural numbers its successor takes every positive integer once. All equations use the same witness sequence.",
+      "scope_and_credit": "This equivalence encodes the existence question posed by Jacq and Lardizabal. Their request for an explicit measure is conditional on an affirmative answer to that question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "425a2eefb920ce21f936512fee1fd55ba34c272e0458d1dce4a1cbf6fb0c2884",
+  "repository": "lean4human/L4H-20261211-211728-0C67-MatrixMeasureForTheTriangularPairOnTheHalfLine",
+  "reviewer_operation": "site-review-96cKeVocAyqsjJow5mhIJub46Ll28fPzDcnGXvXBZlY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The registered existence question is independently posed in the final part of item three of section seven. The clauses account for the fixed triangular coins, the half-line boundary and block orientation, invertibility of the two coefficients, and a single sequence of invertible real matrices with the required Gram identity at every positive index. The zero diagonal gives the separate symmetry condition identically. Given the confirmed coefficient invertibility, the criterion is equivalent to existence of a real-line orthogonalizing measure with positive definite Hankel matrices at every order. The paper records a conditional request for an explicit measure after the existence question, and the manuscript states that condition and request.",
+  "source_digest": "13d3a962645108327f942fbe817f030a55aaff1553ea772e1be2018301baa222",
+  "target_id": "proposition"
+}

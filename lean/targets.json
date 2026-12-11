@@ -24,6 +24,30 @@
           "value": "判定矩阵测度存在判据是否适用于这组具体的非正规矩阵，可以厘清矩阵 Karlin–McGregor 方法能否用于计算相应半直线游走的转移概率。"
         }
       },
+      "review": {
+        "boundary_cases": "The boundary row has zero diagonal and the right transition only. Zero supplies the invertible initial witness, with the first recurrence equation at index one.",
+        "correspondence": {
+          "conclusion": "The target asks for the criterion to hold at every positive index for one sequence, which decides the existence of the orthogonalizing real-line matrix measure with positive definite Hankel matrices at every order.",
+          "correspondence": "In the constant-block case the ordered coefficient products become powers. Invertibility of the lower coefficient makes clearing the left inverse power reversible. Lean indexes each positive integer by a natural number successor.",
+          "definitions": "The row-vectorized real conjugation blocks are Kronecker squares. The upper coefficient is the right block and the lower recurrence coefficient is the transpose of the left block.",
+          "hypotheses": "The walk uses the absorbing boundary of equation three point one. The two fixed off-diagonal coefficients must be invertible, the diagonal is zero, and each matrix of the candidate sequence must be invertible.",
+          "reviewer": "site-review-96cKeVocAyqsjJow5mhIJub46Ll28fPzDcnGXvXBZlY",
+          "scope": "The registered proposition is the independently posed existence question for the fixed triangular pair. The source also asks for a formula conditional on existence. The neighboring Hadamard-split question concerns a distinct pair with singular blocks.",
+          "source_statement": "The final part of item three of section seven on page twenty-three asks whether the representations of the fixed pair from equation five point thirty-one satisfy theorem one point one and conditionally requests an explicit matrix measure."
+        },
+        "dependencies": "The source specialization uses equations one point eight, one point nine, three point one and five point thirty-one, the representation in subsection two point one, and theorem one point one. The Lean target uses Mathlib matrix operations.",
+        "domains": "Sites and witness indices are nonnegative integers. The two real coins have size two and their conjugation blocks and the witness matrices have size four. The measure in the criterion has the real line as its domain.",
+        "evidence": {
+          "audit_sha256": "7fc2dbbb29cbc36cc3ce3ad11f93417a7a777b4e04557864c8f00ac32405f3d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "425a2eefb920ce21f936512fee1fd55ba34c272e0458d1dce4a1cbf6fb0c2884"
+        },
+        "nonvacuity": "Both constant blocks have nonzero determinants. The required nonsingularity of every witness matrix and the shared initial Gram factor give a genuine compatibility question on the fixed pair.",
+        "preparer": "site-publication-c8cded8c739f90ab0993f50a8b6c2372beed58bb",
+        "reviewer": "site-review-96cKeVocAyqsjJow5mhIJub46Ll28fPzDcnGXvXBZlY",
+        "source_sha256": "13d3a962645108327f942fbe817f030a55aaff1553ea772e1be2018301baa222",
+        "target_digest": "9d03e9c373d7530c13edb6aa0735c91412e41a9ecfa7cd5be81a60599367548a"
+      },
       "source": {
         "authors": [
           "Thomas S. Jacq",
@@ -35,7 +59,7 @@
         "revision": "c8cded8c739f90ab0993f50a8b6c2372beed58bb",
         "sha256": "13d3a962645108327f942fbe817f030a55aaff1553ea772e1be2018301baa222"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d03e9c373d7530c13edb6aa0735c91412e41a9ecfa7cd5be81a60599367548a"
     }
   }
