@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211728-0C67-MatrixMeasureForTheTriangularPairOnTheHalfLine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do the blocks of this half-line walk meet the existence criterion in Theorem One dot One for a matrix measure on the real line with positive definite Hankel matrices of every order, for which the polynomials of the block three-term recurrence are orthogonal?\n\nPrecisely, are $A$ and $C$ nonsingular, and is there a sequence $(S_n)_{n\\ge0}$ of real $4\\times4$ matrices, with $S_n$ nonsingular for every $n\\ge0$, such that\n$$\nS_n^{\\mathsf T}S_n = C^{-n}(S_0^{\\mathsf T}S_0)A^n\n\\qquad\\text{for every integer }n\\ge1?\n$$\nThe symmetry condition of the theorem is automatic because every diagonal block is zero. If the criterion is met, the authors also ask for an explicit expression for the matrix measure.",
+          "title": "Matrix measure for the Jacq–Lardizabal triangular pair on the half-line",
+          "value": "Determining whether the matrix measure criterion applies to this concrete nonnormal pair identifies the scope of the matrix Karlin–McGregor method for its half-line transition probabilities."
+        },
+        "zh": {
+          "statement": "这个半直线游走的矩阵块是否满足定理一点一的矩阵测度存在判据？该判据要求实线上的矩阵测度具有各阶正定 Hankel 矩阵，并使分块三项递推定义的多项式正交。\n\n具体而言，$A$ 与 $C$ 是否均可逆，并且是否存在一列实 $4\\times4$ 矩阵 $(S_n)_{n\\ge0}$，使得每个 $S_n$ 都可逆，且\n$$\nS_n^{\\mathsf T}S_n = C^{-n}(S_0^{\\mathsf T}S_0)A^n\n\\qquad\\text{对每个整数 }n\\ge1\\text{ 均成立}\n$$\n由于所有对角块均为零，定理中的对称条件自动成立。若存在判据成立，原作者还问能否给出该矩阵测度的显式表达式。",
+          "title": "Jacq–Lardizabal 三角矩阵对在半直线上的矩阵测度",
+          "value": "判定矩阵测度存在判据是否适用于这组具体的非正规矩阵，可以厘清矩阵 Karlin–McGregor 方法能否用于计算相应半直线游走的转移概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas S. Jacq",
+          "Carlos F. Lardizabal"
+        ],
+        "locator": "Section Seven, item three, final three sentences, on page twenty-three of the third arXiv version. The matrices are in Equation Five dot Thirty-One on page nineteen. The transition blocks are in Equation Three dot One on page nine, and the criterion is Theorem One dot One on page three.",
+        "path": "README.md",
+        "prior_credit": "Jacq and Lardizabal posed the half-line question. They credit Dette, Reuther, Studden and Zygmunt for the matrix measure criterion, and cite Konno and Yoo for path counting on the integer line.",
+        "revision": "c8cded8c739f90ab0993f50a8b6c2372beed58bb",
+        "sha256": "13d3a962645108327f942fbe817f030a55aaff1553ea772e1be2018301baa222"
+      },
+      "state": "preparing",
+      "target_digest": "9d03e9c373d7530c13edb6aa0735c91412e41a9ecfa7cd5be81a60599367548a"
+    }
+  }
 }
